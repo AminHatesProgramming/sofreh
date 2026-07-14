@@ -9,5 +9,6 @@ export * from './persian/normalize';
 export * from './persian/local-parser';
 export * from './nutrition/calculations';
 export * from './calibration/trend';
+export * from './advice/rules';
 export * from './amino/schema';
 export * from './providers';

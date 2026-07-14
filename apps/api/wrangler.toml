@@ -1,0 +1,14 @@
+name = "sofreh-api"
+main = "src/index.ts"
+compatibility_date = "2025-08-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash"
+ALLOWED_ORIGIN = "https://aminhatesprogramming.github.io"
+OPEN_FOOD_FACTS_USER_AGENT = "Sofreh/0.1"
+ENVIRONMENT = "production"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "replace-after-creating-kv-namespace"
+preview_id = "replace-after-creating-preview-kv-namespace"

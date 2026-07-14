@@ -5,15 +5,16 @@ const digitMap: Record<string, string> = {
   '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
 };
 
+const boundary = (token: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${token})(?![\\p{L}\\p{N}])`, 'gu');
 const colloquialNumbers: Array<[RegExp, string]> = [
-  [/\bیه\b|\bیدونه\b|\bیک\b/g, '1'],
-  [/\bدوتا\b|\bدو\b/g, '2'],
-  [/\bسه[‌ ]?تا\b|\bسه\b/g, '3'],
-  [/\bچهار\b/g, '4'],
-  [/\bپنج\b/g, '5'],
-  [/\bنیم\b|\bنصف\b/g, '0.5'],
-  [/\bربع\b|\bیک[‌ ]?چهارم\b/g, '0.25'],
-  [/\bیک[‌ ]?سوم\b/g, '0.333'],
+  [boundary('یک[ ]?چهارم|ربع'), '0.25'],
+  [boundary('یک[ ]?سوم'), '0.333'],
+  [boundary('نیم|نصف'), '0.5'],
+  [boundary('یه|یدونه|یک'), '1'],
+  [boundary('دوتا|دو'), '2'],
+  [boundary('سه[ ]?تا|سه'), '3'],
+  [boundary('چهار'), '4'],
+  [boundary('پنج'), '5'],
 ];
 
 export function normalizeDigits(value: string): string {
