@@ -1,0 +1,32 @@
+{
+  "name": "sofreh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "سُفره؛ دستیار آفلاین تغذیه و پایش روند وزن",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @sofreh/shared && npm run build --workspace @sofreh/web && npm run build --workspace @sofreh/api",
+    "dev": "npm run dev --workspace @sofreh/web",
+    "dev:api": "npm run dev --workspace @sofreh/api",
+    "icons": "npm run icons --workspace @sofreh/web",
+    "lint": "eslint . --max-warnings 0",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e --workspace @sofreh/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.31.0",
+    "eslint": "^9.31.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.3.0",
+    "typescript-eslint": "^8.38.0"
+  }
+}

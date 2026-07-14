@@ -1,0 +1,6 @@
+GEMINI_API_KEY=replace-with-cloudflare-secret
+GEMINI_MODEL=gemini-3.5-flash
+USDA_API_KEY=replace-with-cloudflare-secret
+ALLOWED_ORIGIN=https://aminhatesprogramming.github.io
+OPEN_FOOD_FACTS_USER_AGENT=Sofreh/0.1 (contact@example.com)
+ENVIRONMENT=development
