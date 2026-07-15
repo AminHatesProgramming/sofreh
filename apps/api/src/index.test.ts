@@ -28,7 +28,10 @@ describe('Sofreh Worker safety shell', () => {
     expect(invalid.status).toBe(400);
     const valid = await app.request('/v1/parse-food', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: 'یک کفگیر برنج' }) }, env);
     expect(valid.status).toBe(503);
-    expect(await valid.json()).toMatchObject({ error: { code: 'PROVIDER_UNAVAILABLE', retryable: true } });
+    const error = await valid.json() as { error: { code: string; messageFa: string; retryable: boolean } };
+    expect(error).toMatchObject({ error: { code: 'PROVIDER_UNAVAILABLE', retryable: true } });
+    expect(error.error.messageFa).toMatch(/[\u0600-\u06ff]/u);
+    expect(error.error.messageFa).not.toMatch(/[A-Za-z]/u);
   });
   it('rejects declared oversized bodies', async () => {
     const response = await app.request('/v1/parse-label-image', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': String(5 * 1024 * 1024) }, body: '{}' }, env);

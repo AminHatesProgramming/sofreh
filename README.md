@@ -1,42 +1,63 @@
 # سُفره
 
-سُفره یک PWA فارسی، راست‌به‌چپ و آفلاین‌محور برای ثبت غذا، پایش پروتئین و روند وزن است. داده‌های شخصی به‌صورت پیش‌فرض فقط در IndexedDB مرورگر نگه‌داری می‌شوند. نسخهٔ فعلی فاز صفر و هستهٔ آفلاین فاز یک را پیاده می‌کند و برای ثبت دستی غذا به سرویس هوش مصنوعی نیاز ندارد.
+سُفره یک مونوریپوی فارسی، راست‌به‌چپ و آفلاین‌محور با دو محصول مستقل است:
 
-## اجرای محلی
+- نسخهٔ شخصی PWA برای امین در مسیر `/sofreh/` و نشانی تولیدی `https://aminhatesprogramming.github.io/sofreh/`
+- نسخهٔ عمومی Android با نام نمایشی «سُفره» و شناسهٔ بستهٔ `com.aminpourmand.sofreh`
 
-پیش‌نیاز: Node.js 22 یا جدیدتر.
+داده‌های اصلی روی دستگاه کاربر در IndexedDB می‌مانند. نسخهٔ شخصی می‌تواند کلید `aminGymTrackerV1` را فقط بخواند؛ نسخهٔ عمومی هیچ وابستگی به امینو یا اطلاعات امین ندارد.
+
+## ساختار
+
+```text
+apps/pwa-personal/   نسخهٔ شخصی PWA
+apps/mobile-public/  نسخهٔ عمومی وب و Capacitor Android
+apps/api/            پوستهٔ امن API اختیاری
+packages/core/       مدل‌های پایه و پروفایل
+packages/data/       IndexedDB، پشتیبان و مهاجرت
+packages/ui/         اجزای رابط مشترک
+packages/i18n/       تنها مرجع متن‌های فارسی
+packages/nutrition/  محاسبات تغذیه و شخصی‌سازی
+packages/coaching/   روند، کالیبراسیون و پیشنهادها
+packages/food-parser/ تجزیهٔ غذای فارسی و قراردادهای API
+packages/workout/    برنامهٔ تمرین و ورودی فرعی امینو
+docs/                مستندات فارسی
+```
+
+## شروع توسعه
+
+پیش‌نیاز وب: Node.js 22 یا جدیدتر.
 
 ```bash
 npm ci
-npm run dev
+npm run dev:personal
+npm run dev:public
 ```
 
-وب‌اپ روی آدرس نمایش‌داده‌شده توسط Vite اجرا می‌شود. برای بررسی کامل:
+## فرمان‌های اصلی
 
 ```bash
-npm run verify
+npm run build:pwa:personal
+npm run build:android:web
+npm run android:sync
+npm run android:open
+npm run android:debug
+npm run android:release
+npm run android:bundle
+npm run typecheck
+npm run lint
+npm test
 ```
 
-## ساخت و استقرار وب
+ساخت release بدون رازهای امضا فایل قابل‌انتشار تولید نمی‌کند. رازها فقط در GitHub Actions تنظیم می‌شوند و هرگز نباید در مخزن، باندل وب یا APK قرار گیرند.
 
-خروجی وب در `apps/web/dist` ساخته می‌شود و Vite با `base: "/sofreh/"` تنظیم شده است. گردش‌کار `.github/workflows/deploy-pages.yml` تنها پس از موفقیت typecheck، lint، تست و build خروجی را در GitHub Pages منتشر می‌کند.
+## جداسازی داده
 
-## Worker اختیاری
+- نسخهٔ شخصی: پایگاه `sofreh-personal-db` و پیشوند `sofreh-personal:`
+- نسخهٔ عمومی: پایگاه `sofreh-public-db` و پیشوند `sofreh-public:`
+- پایگاه قدیمی `sofreh` فقط یک‌بار و بدون حذف منبع به نسخهٔ شخصی منتقل می‌شود.
+- پشتیبان عمومی دارای برچسب variant است و پشتیبان شخصی را نمی‌پذیرد.
 
-ثبت دستی و همهٔ داده‌های محلی بدون Worker کار می‌کنند. برای توسعهٔ API:
+## مستندات
 
-```bash
-cp .dev.vars.example apps/api/.dev.vars
-npm run dev:api
-```
-
-مقادیر واقعی `GEMINI_API_KEY` و `USDA_API_KEY` نباید commit شوند. در Cloudflare آن‌ها را با `wrangler secret put` ثبت کنید. مدل Gemini فقط از متغیر `GEMINI_MODEL` خوانده می‌شود.
-
-## حریم خصوصی و پشتیبان‌گیری
-
-- تاریخچهٔ تغذیه و وزن به‌طور پیش‌فرض از دستگاه خارج نمی‌شود.
-- از صفحهٔ پروفایل می‌توان خروجی JSON گرفت، فایل معتبر را وارد کرد یا تمام داده‌های محلی را حذف کرد.
-- پیشنهاد تغییر کالری همیشه نیازمند تأیید کاربر است.
-- سُفره ابزار پزشکی نیست؛ برای شرایط پزشکی یا علائم هشدار باید با متخصص واجد صلاحیت مشورت شود.
-
-جزئیات معماری، الگوریتم کالیبراسیون، قراردادهای API و راهنمای استقرار در پوشهٔ `docs/` آمده است.
+برای معماری، حریم خصوصی، ساخت Android، انتشار PWA و راهنمای کاربر به پوشهٔ [docs](docs/معماری.md) مراجعه کنید.
