@@ -3,6 +3,8 @@ dist/
 coverage/
 playwright-report/
 test-results/
+work/
+outputs/
 .env
 .env.*
 !.env.example
@@ -11,5 +13,7 @@ test-results/
 .wrangler/
 *.local
 *.log
+*.jks
+*.keystore
 .DS_Store
 Thumbs.db

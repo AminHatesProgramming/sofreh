@@ -1,0 +1,9 @@
+{
+  "name": "@sofreh/i18n",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./fa": "./src/fa.ts" },
+  "scripts": { "build": "tsc --noEmit", "test": "vitest run", "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "^5.8.3", "vitest": "^3.2.4" }
+}

@@ -1,6 +1,6 @@
 {
   "name": "sofreh",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "سُفره؛ دستیار آفلاین تغذیه و پایش روند وزن",
   "workspaces": [
@@ -8,13 +8,24 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspace @sofreh/shared && npm run build --workspace @sofreh/web && npm run build --workspace @sofreh/api",
-    "dev": "npm run dev --workspace @sofreh/web",
+    "build": "npm run build:pwa:personal && npm run build:android:web && npm run build --workspace @sofreh/api",
+    "dev": "npm run dev:personal",
+    "dev:personal": "cross-env APP_VARIANT=personal npm run dev --workspace @sofreh/pwa-personal",
+    "dev:public": "cross-env APP_VARIANT=public npm run dev --workspace @sofreh/mobile-public",
+    "build:pwa:personal": "cross-env APP_VARIANT=personal npm run build --workspace @sofreh/pwa-personal",
+    "build:android:web": "cross-env APP_VARIANT=public npm run build --workspace @sofreh/mobile-public",
+    "android:sync": "npm run android:sync --workspace @sofreh/mobile-public",
+    "android:open": "npm run android:open --workspace @sofreh/mobile-public",
+    "android:debug": "npm run android:debug --workspace @sofreh/mobile-public",
+    "android:release": "npm run android:release --workspace @sofreh/mobile-public",
+    "android:bundle": "npm run android:bundle --workspace @sofreh/mobile-public",
+    "verify:personal-pwa": "node scripts/verify-personal-pwa.mjs",
+    "verify:public-bundle": "node scripts/verify-public-bundle.mjs",
     "dev:api": "npm run dev --workspace @sofreh/api",
-    "icons": "npm run icons --workspace @sofreh/web",
+    "icons": "npm run icons --workspace @sofreh/pwa-personal",
     "lint": "eslint . --max-warnings 0",
     "test": "npm run test --workspaces --if-present",
-    "test:e2e": "npm run test:e2e --workspace @sofreh/web",
+    "test:e2e": "npm run test:e2e --workspace @sofreh/pwa-personal",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "verify": "npm run typecheck && npm run lint && npm test && npm run build"
   },
@@ -24,6 +35,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.31.0",
+    "cross-env": "^7.0.3",
     "eslint": "^9.31.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^16.3.0",

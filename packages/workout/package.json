@@ -1,0 +1,10 @@
+{
+  "name": "@sofreh/workout",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./amino": "./src/amino.ts" },
+  "scripts": { "build": "tsc --noEmit", "test": "vitest run", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@sofreh/coaching": "0.2.0", "zod": "^4.0.14" },
+  "devDependencies": { "typescript": "^5.8.3", "vitest": "^3.2.4" }
+}

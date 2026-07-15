@@ -1,0 +1,10 @@
+{
+  "name": "@sofreh/ui",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "build": "tsc --noEmit", "test": "vitest run --passWithNoTests", "typecheck": "tsc --noEmit" },
+  "dependencies": { "react": "^19.1.1" },
+  "devDependencies": { "@types/react": "^19.1.9", "typescript": "^5.8.3", "vitest": "^3.2.4" }
+}
